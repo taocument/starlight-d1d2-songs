@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星星點燈｜D1 &amp; D2 課程義理配歌查詢</title>
+  <meta name="description" content="YouTube 星星點燈頻道（@alien0316tw）5 年前以前 122 首歌詞逐首審閱後之 Day 1（116/1/16）與 Day 2（116/1/17）課程義理配對查詢，支援完整歌詞展開與曲風篩選。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Utility Bar -->
+    <nav class="top-bar" aria-label="頁面工具列">
+      <a class="channel-link" href="https://www.youtube.com/@alien0316tw" target="_blank" rel="noopener noreferrer">
+        <span class="dot-seal" aria-hidden="true">星</span>
+        星星點燈 YouTube 頻道
+      </a>
+      <div class="top-actions">
+        <button id="btnFontSize" class="btn-outline" type="button" aria-pressed="false" title="切換標準／大字閱讀模式">
+          Aa 大字模式
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-badge">5 年前以前曲庫 · 122 首歌詞逐首審閱定案</div>
+      <h1 class="hero-title">星星點燈 D1 &amp; D2 課程配歌</h1>
+      <p class="hero-subtitle">
+        逐首審閱 122 支「5 年前以前（5～11 年前）」影片說明欄歌詞，不論點閱熱門與否，依<strong>課程義理契合度</strong>為 Day 1 與 Day 2 共 10 堂課嚴選首選與備選曲目。
+      </p>
+      <div class="hero-divider" aria-hidden="true">
+        <span></span><i></i><span></span>
+      </div>
+    </header>
+
+    <!-- Summary KPI Strip -->
+    <section class="kpi-strip" aria-label="統計摘要">
+      <div class="kpi-card">
+        <span class="kpi-label">課程節次</span>
+        <strong class="kpi-value">10 堂（D1 / D2）</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">嚴選入榜曲目</span>
+        <strong class="kpi-value accent">10 首選 ＋ 21 備選</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">歌詞審閱母數</span>
+        <strong class="kpi-value">122 支（5～11年前）</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">定案基準日</span>
+        <strong class="kpi-value">2026/12/13</strong>
+      </div>
+    </section>
+
+    <!-- Controls: Day Tabs + Search + Filters -->
+    <section class="controls" aria-label="搜尋與篩選控制區">
+      <div class="mode-tabs" role="tablist" aria-label="課程天數切換">
+        <button id="tabAll" class="mode-tab active" role="tab" aria-selected="true" type="button">
+          全部課程（D1＋D2 共 10 堂）
+        </button>
+        <button id="tabD1" class="mode-tab" role="tab" aria-selected="false" type="button">
+          Day 1（116/1/16・5 堂）
+        </button>
+        <button id="tabD2" class="mode-tab" role="tab" aria-selected="false" type="button">
+          Day 2（116/1/17・5 堂）
+        </button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="搜尋課題、歌名、語寄、仙佛聖號或歌詞內文（例如：倫理綱常、魚仔、浩然、天命）…"
+            aria-label="搜尋課程或歌曲"
+          />
+          <button id="btnClearSearch" class="clear-btn hidden" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="快速篩選">
+        <button class="filter-chip active" data-filter="all" type="button">全部（首選＋備選）</button>
+        <button class="filter-chip" data-filter="primary" type="button">只看各堂義理首選</button>
+        <button class="filter-chip" data-filter="piano" type="button">含鋼琴／伴奏／淨化</button>
+        <button class="filter-chip" data-filter="jigong" type="button">濟公活佛／濟顛</button>
+        <button class="filter-chip" data-filter="other-deity" type="button">其他仙佛聖訓</button>
+      </div>
+
+      <div class="result-meta">
+        <span id="resultCount">顯示 10 堂課 · 31 筆配歌建議</span>
+      </div>
+    </section>
+
+    <!-- Course & Song List -->
+    <main id="courseList" class="ranking-list" aria-live="polite"></main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>資料來源：<a href="https://www.youtube.com/@alien0316tw" target="_blank" rel="noopener noreferrer">YouTube 星星點燈（@alien0316tw）</a> · 2026/12/13 公開影片說明欄歌詞審閱</p>
+      <p class="footer-note">註：本頁僅收錄「5 年前以前（5～11 年前）」122 支影片逐首審閱歌詞後之最終 D1 &amp; D2 義理配對結果，可點擊各曲目「展開完整歌詞」閱讀全文。</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
